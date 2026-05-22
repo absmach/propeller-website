@@ -31,11 +31,21 @@ All hooks receive an `AuthContext` containing the `user_id` and `action` string 
 
 ### Write a manager plugin
 
-Add `propeller-plugin-sdk` to your `Cargo.toml`. A complete example is in [plugin-auth's Cargo.toml](https://github.com/absmach/propeller/blob/main/examples/plugin-auth/Cargo.toml).
+Add `propeller-plugin-sdk` to your `Cargo.toml`. Implement the `Plugin` trait and call `register_plugin!`. All trait methods have default no-op / allow-all implementations—only override what you need.
 
-Implement the `Plugin` trait and call `register_plugin!`. A full working implementation is in [plugin-auth's lib.rs](https://github.com/absmach/propeller/blob/main/examples/plugin-auth/src/lib.rs).
+#### Source Code
 
-All trait methods have default no-op / allow-all implementations—only override what you need.
+The source code is available in the [examples/plugin-auth](https://github.com/absmach/propeller/tree/main/examples/plugin-auth) directory.
+
+<CodeFromSource
+  src="https://raw.githubusercontent.com/absmach/propeller/refs/heads/main/examples/plugin-auth/Cargo.toml"
+  lang="toml"
+/>
+
+<CodeFromSource
+  src="https://raw.githubusercontent.com/absmach/propeller/refs/heads/main/examples/plugin-auth/src/lib.rs"
+  lang="rust"
+/>
 
 ### Build and deploy a manager plugin
 
@@ -86,9 +96,21 @@ Proplet plugins run on the edge node itself, before a task is handed to the Wasm
 
 ### Write a proplet plugin
 
-A complete example is in [proplet-plugin-example's Cargo.toml](https://github.com/absmach/propeller/blob/main/examples/proplet-plugin-example/Cargo.toml), and the full implementation is in [proplet-plugin-example's lib.rs](https://github.com/absmach/propeller/blob/main/examples/proplet-plugin-example/src/lib.rs).
-
 Plugin stdout and stderr are captured and forwarded to the proplet's structured logger under the plugin's name.
+
+#### Source Code
+
+The source code is available in the [examples/proplet-plugin-example](https://github.com/absmach/propeller/tree/main/examples/proplet-plugin-example) directory.
+
+<CodeFromSource
+  src="https://raw.githubusercontent.com/absmach/propeller/refs/heads/main/examples/proplet-plugin-example/Cargo.toml"
+  lang="toml"
+/>
+
+<CodeFromSource
+  src="https://raw.githubusercontent.com/absmach/propeller/refs/heads/main/examples/proplet-plugin-example/src/lib.rs"
+  lang="rust"
+/>
 
 ### Build and deploy a proplet plugin
 
