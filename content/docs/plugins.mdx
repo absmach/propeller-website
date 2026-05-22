@@ -31,9 +31,9 @@ All hooks receive an `AuthContext` containing the `user_id` and `action` string 
 
 ### Write a manager plugin
 
-Add `propeller-plugin-sdk` to your `Cargo.toml`. A complete example is in [`examples/plugin-auth/Cargo.toml`](https://github.com/absmach/propeller/blob/main/examples/plugin-auth/Cargo.toml).
+Add `propeller-plugin-sdk` to your `Cargo.toml`. A complete example is in [plugin-auth's Cargo.toml](https://github.com/absmach/propeller/blob/main/examples/plugin-auth/Cargo.toml).
 
-Implement the `Plugin` trait and call `register_plugin!`. A full working implementation is in [`examples/plugin-auth/src/lib.rs`](https://github.com/absmach/propeller/blob/main/examples/plugin-auth/src/lib.rs).
+Implement the `Plugin` trait and call `register_plugin!`. A full working implementation is in [plugin-auth's lib.rs](https://github.com/absmach/propeller/blob/main/examples/plugin-auth/src/lib.rs).
 
 All trait methods have default no-op / allow-all implementations—only override what you need.
 
@@ -86,7 +86,7 @@ Proplet plugins run on the edge node itself, before a task is handed to the Wasm
 
 ### Write a proplet plugin
 
-A complete `Cargo.toml` is in [`examples/proplet-plugin-example/Cargo.toml`](https://github.com/absmach/propeller/blob/main/examples/proplet-plugin-example/Cargo.toml), and the full implementation is in [`examples/proplet-plugin-example/src/lib.rs`](https://github.com/absmach/propeller/blob/main/examples/proplet-plugin-example/src/lib.rs).
+A complete example is in [proplet-plugin-example's Cargo.toml](https://github.com/absmach/propeller/blob/main/examples/proplet-plugin-example/Cargo.toml), and the full implementation is in [proplet-plugin-example's lib.rs](https://github.com/absmach/propeller/blob/main/examples/proplet-plugin-example/src/lib.rs).
 
 Plugin stdout and stderr are captured and forwarded to the proplet's structured logger under the plugin's name.
 
