@@ -137,7 +137,7 @@ To verify the key is uploaded, use the `get-resource` command:
 
 ```bash
 ./target/release/kbs-client \
-  --url http://127.0.0.1:8080 \
+  --url http://127.0.0.1:8082 \
   get-resource --path default/key/propeller-addition
 ```
 
@@ -190,7 +190,7 @@ Set resource policy success
 
 ```bash
 ./target/release/kbs-client \
-  --url http://127.0.0.1:8080 \
+  --url http://127.0.0.1:8082 \
   get-resource --path default/key/propeller-addition
 ```
 
@@ -223,7 +223,7 @@ Resource URIs use the format `kbs:///<repository>/<type>/<tag>`. Plugin URIs are
 ### Push WASM to a registry
 
 ```bash
-wasm-to-oci push build/addition.wasm docker.io/rodneydav/tee-wasm-addition:latest --server "docker.io"
+wasm-to-oci push build/addition.wasm docker.io/dusanb1/tee-wasm-addition:latest --server "docker.io"
 ```
 
 ### Encrypt with the key
@@ -240,7 +240,7 @@ docker run \
     docker.io/rodneydav/coco-keyprovider:latest \
     /encrypt.sh -k "$(cat ./private_key)" \
     -i kbs:///default/key/propeller-addition \
-    -s docker://docker.io/rodneydav/tee-wasm-addition:latest \
+    -s docker://docker.io/dusanb1/tee-wasm-addition:latest \
     -d dir:/output
 ```
 
@@ -266,7 +266,7 @@ Login and push to a remote registry:
 
 ```bash
 skopeo login docker.io
-skopeo copy dir:$(pwd)/output docker://rodneydav/tee-wasm-addition:encrypted
+sudo skopeo copy dir:$(pwd)/output docker://dusanb1/tee-wasm-addition:encrypted
 ```
 
 ![Image Encryption](images/tee/image-encryption.svg)
@@ -353,12 +353,13 @@ The script supports three targets:
 A full example with credentials:
 
 ```bash
-export PROPLET_DOMAIN_ID=your-domain-id
-export PROPLET_CLIENT_ID=your-client-id
-export PROPLET_CLIENT_KEY=your-client-key
-export PROPLET_CHANNEL_ID=your-channel-id
+export PROPLET_DOMAIN_ID="ac6871d3-5513-4523-91e0-43212f94a328"
+export PROPLET_CLIENT_ID="dea817cb-7b64-46b5-9e21-ac0f1f3a0a75"
+export PROPLET_CLIENT_KEY="c1890b15-8311-44cf-a46b-c7e410ea47f0"
+export PROPLET_CHANNEL_ID="5b161544-71ca-4c66-825f-d02fb51aeb08"
 export PROPLET_MQTT_ADDRESS="tcp://10.0.2.2:1883"
 export KBS_URL="http://10.0.2.2:8082"
+export PROPLET_AA_CONFIG_PATH=/etc/attestation-agent.toml
 ./qemu.sh
 ```
 
@@ -516,10 +517,10 @@ attestation-agent --attestation_sock "127.0.0.1:50010"
 Set these environment variables before starting Proplet:
 
 ```bash
-export PROPLET_DOMAIN_ID=your-domain-id
-export PROPLET_CLIENT_ID=your-client-id
-export PROPLET_CLIENT_KEY=your-client-key
-export PROPLET_CHANNEL_ID=your-channel-id
+export PROPLET_DOMAIN_ID="ac6871d3-5513-4523-91e0-43212f94a328"
+export PROPLET_CLIENT_ID="dea817cb-7b64-46b5-9e21-ac0f1f3a0a75"
+export PROPLET_CLIENT_KEY="c1890b15-8311-44cf-a46b-c7e410ea47f0"
+export PROPLET_CHANNEL_ID="5b161544-71ca-4c66-825f-d02fb51aeb08"
 export PROPLET_MQTT_ADDRESS="tcp://10.0.2.2:1883"
 export KBS_URL="http://10.0.2.2:8082"
 export PROPLET_AA_CONFIG_PATH=/etc/attestation-agent.toml
@@ -597,7 +598,7 @@ Create a task manifest for the encrypted WASM:
 ```json
 {
   "name": "add",
-  "image_url": "docker.io/rodneydav/tee-wasm-addition:encrypted",
+  "image_url": "docker.io/dusanb1/tee-wasm-addition:encrypted",
   "kbs_resource_path": "default/key/propeller-addition",
   "encrypted": true,
   "cli_args": ["--invoke", "add"],
@@ -622,7 +623,7 @@ Check the task result:
   "name": "add",
   "kind": "standard",
   "state": 3,
-  "image_url": "docker.io/rodneydav/tee-wasm-addition:encrypted",
+  "image_url": "docker.io/dusanb1/tee-wasm-addition:encrypted",
   "cli_args": ["--invoke", "add"],
   "inputs": [10, 20],
   "daemon": false,
