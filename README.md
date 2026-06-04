@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This repository is deprecated and no longer maintained. Please refer to the [new repository (propeller-docs)](https://github.com/absmach/propeller-docs) for the latest documentation.
+
 # Propeller Website
 
 Propeller Website is a documentation website built with [Next.js](https://nextjs.org/) and [Fumadocs](https://www.fumadocs.dev/), featuring documentation and OpenAPI reference pages.
